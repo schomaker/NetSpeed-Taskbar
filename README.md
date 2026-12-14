@@ -1,4 +1,4 @@
-# NetSpeed-Taskbar
+﻿# NetSpeed-Taskbar
 
 Winzige Windows-11-App, die den aktuellen Netzwerk-Upload und -Download in **Mbit/s** direkt auf der Taskleiste anzeigt.
 
@@ -11,6 +11,10 @@ Winzige Windows-11-App, die den aktuellen Netzwerk-Upload und -Download in **Mbi
 - Keine Installation und keine Abhängigkeiten: Sie nutzt das in Windows enthaltene .NET Framework 4.x
 - Aktualisierung jede Sekunde, Summe aller aktiven Netzwerkadapter (ohne Loopback und Tunnel)
 - Farben passen sich dem hellen oder dunklen Windows-Design an
+
+## Download
+
+Die fertige `NetSpeed.exe` gibt es unter [Releases](../../releases/latest). Herunterladen, irgendwo ablegen (z. B. `C:\Tools\NetSpeed\`) und starten. Über Rechtsklick, dann *Mit Windows starten*, wird der Autostart eingeschaltet.
 
 ## Bedienung
 
