@@ -9,7 +9,7 @@ Winzige Windows-11-App, die den aktuellen Netzwerk-Upload und -Download in **Mbi
 
 - Eine einzige Datei (`NetSpeed.cs`), etwa 11 KB als EXE
 - Keine Installation und keine Abhängigkeiten: Sie nutzt das in Windows enthaltene .NET Framework 4.x
-- Aktualisierung jede Sekunde, Summe aller aktiven Netzwerkadapter (ohne Loopback und Tunnel)
+- Aktualisierung jede Sekunde, Summe aller aktiven **physischen** Netzwerkadapter (WLAN, Ethernet, Mobilfunk). Virtuelle Adapter wie VPN/Tailscale, VMware oder Hyper-V werden nicht gezählt, weil ihr Verkehr sonst doppelt erscheint.
 - Farben passen sich dem hellen oder dunklen Windows-Design an
 
 ## Download
@@ -31,7 +31,7 @@ Einstellungen liegen in `HKCU\Software\NetSpeedTaskbar`, der Autostart in `HKCU\
 Ohne Visual Studio, nur mit dem C#-Compiler aus Windows:
 
 ```powershell
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /codepage:65001 /target:winexe /optimize+ /out:NetSpeed.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll NetSpeed.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /codepage:65001 /target:winexe /optimize+ /out:NetSpeed.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Management.dll NetSpeed.cs
 ```
 
 Eine fertige `NetSpeed.exe` steht nach jedem Build als Artefakt in den [GitHub Actions](../../actions).

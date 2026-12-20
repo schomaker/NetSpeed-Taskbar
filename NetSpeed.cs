@@ -2,7 +2,9 @@
 // Kompilieren: csc /target:winexe /out:NetSpeed.exe NetSpeed.cs
 using System;
 using System.Drawing;
+using System.Collections.Generic;
 using System.Linq;
+using System.Management;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
@@ -76,6 +78,8 @@ class SpeedForm : Form
         ContextMenuStrip = menu;
 
         timer.Tick += (s, e) => Tick();
+        RefreshHardware();
+        NetworkChange.NetworkAddressChanged += (s, e) => hwDirty = true;
         timer.Start();
         SystemEvents.DisplaySettingsChanged += (s, e) => EnsureVisible();
     }
@@ -128,14 +132,38 @@ class SpeedForm : Form
         }
     }
 
+    // Nur echte Netzwerkkarten zählen (WLAN, Ethernet, Mobilfunk). Virtuelle Adapter wie
+    // VPN/Tailscale, VMware oder Hyper-V transportieren denselben Verkehr noch einmal
+    // und würden ihn doppelt zählen.
+    HashSet<string> hwIds;
+    volatile bool hwDirty;
+    int hwAge;
+
+    void RefreshHardware()
+    {
+        try
+        {
+            var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            using (var q = new ManagementObjectSearcher(@"root\StandardCimv2",
+                "SELECT InterfaceGuid FROM MSFT_NetAdapter WHERE HardwareInterface = TRUE"))
+                foreach (ManagementObject mo in q.Get())
+                    ids.Add(Convert.ToString(mo["InterfaceGuid"]));
+            hwIds = ids.Count > 0 ? ids : null;
+        }
+        catch { hwIds = null; } // Fallback: alle Adapter außer Loopback/Tunnel
+        hwDirty = false; hwAge = 0;
+    }
+
     void Tick()
     {
+        if (hwDirty || ++hwAge >= 60) RefreshHardware();
         long rx = 0, tx = 0;
         foreach (var ni in NetworkInterface.GetAllNetworkInterfaces())
         {
             if (ni.OperationalStatus != OperationalStatus.Up) continue;
             if (ni.NetworkInterfaceType == NetworkInterfaceType.Loopback ||
                 ni.NetworkInterfaceType == NetworkInterfaceType.Tunnel) continue;
+            if (hwIds != null && !hwIds.Contains(ni.Id)) continue;
             try
             {
                 var st = ni.GetIPStatistics();
@@ -217,4 +245,5 @@ class SpeedForm : Form
         base.OnFormClosing(e);
     }
 }
+
 

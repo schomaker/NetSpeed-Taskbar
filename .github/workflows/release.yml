@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /optimize+ /out:NetSpeed.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll NetSpeed.cs
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /optimize+ /out:NetSpeed.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Management.dll NetSpeed.cs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           (Get-FileHash NetSpeed.exe -Algorithm SHA256).Hash.ToLower() + "  NetSpeed.exe" | Out-File -Encoding ascii NetSpeed.exe.sha256
 
