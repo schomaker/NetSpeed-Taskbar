@@ -31,10 +31,12 @@ Einstellungen liegen in `HKCU\Software\NetSpeedTaskbar`, der Autostart in `HKCU\
 Ohne Visual Studio, nur mit dem C#-Compiler aus Windows:
 
 ```powershell
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /codepage:65001 /target:winexe /optimize+ /out:NetSpeed.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Management.dll NetSpeed.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /codepage:65001 /target:winexe /optimize+ /out:NetSpeed.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Management.dll /win32icon:NetSpeed.ico /resource:NetSpeed.ico,NetSpeed.ico NetSpeed.cs
 ```
 
 Eine fertige `NetSpeed.exe` steht nach jedem Build als Artefakt in den [GitHub Actions](../../actions).
+
+Das Symbol `NetSpeed.ico` erzeugt `make-icon.ps1` (orangefarbener Pfeil hoch, blauer Pfeil runter).
 
 ## Hinweis
 

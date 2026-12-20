@@ -18,7 +18,7 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /optimize+ /out:NetSpeed.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Management.dll NetSpeed.cs
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /optimize+ /out:NetSpeed.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Management.dll /win32icon:NetSpeed.ico /resource:NetSpeed.ico,NetSpeed.ico NetSpeed.cs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Item NetSpeed.exe | Select-Object Name, Length
 

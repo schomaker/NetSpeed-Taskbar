@@ -71,7 +71,8 @@ class SpeedForm : Form
         menu.Items.Add("Position zurücksetzen", null, (s, e) => PlaceDefault());
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Beenden", null, (s, e) => Close());
-        tray.Icon = SystemIcons.Information;
+        tray.Icon = LoadIcon(SystemInformation.SmallIconSize);
+        Icon = LoadIcon(new Size(32, 32));
         tray.Text = "NetSpeed";
         tray.ContextMenuStrip = menu;
         tray.Visible = true;
@@ -209,6 +210,18 @@ class SpeedForm : Form
         using (var bd = new SolidBrush(colDown)) e.Graphics.DrawString(txtDown, font, bd, new RectangleF(0, 20, Width - 2, 19), fmt);
     }
 
+    // Eingebettetes NetSpeed.ico in der passenden Größe laden (fällt auf Standard-Symbol zurück)
+    static Icon LoadIcon(Size size)
+    {
+        try
+        {
+            using (var s = typeof(SpeedForm).Assembly.GetManifestResourceStream("NetSpeed.ico"))
+                if (s != null) return new Icon(s, size);
+        }
+        catch { }
+        return SystemIcons.Application;
+    }
+
     static string Fmt(double mbit)
     {
         return (mbit < 10 ? mbit.ToString("0.00") : mbit < 100 ? mbit.ToString("0.0") : mbit.ToString("0")) + " Mbit/s";
@@ -245,5 +258,6 @@ class SpeedForm : Form
         base.OnFormClosing(e);
     }
 }
+
 
 
